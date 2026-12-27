@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "skills": {
+    "web_research": {"version": "1.0.0", "builtin": true, "enabled": true},
+    "code_review": {"version": "1.0.0", "builtin": true, "enabled": true},
+    "system_admin": {"version": "1.0.0", "builtin": true, "enabled": true},
+    "git_ops": {"version": "1.0.0", "builtin": true, "enabled": true},
+    "project_init": {"version": "1.0.0", "builtin": true, "enabled": true}
+  }
+}

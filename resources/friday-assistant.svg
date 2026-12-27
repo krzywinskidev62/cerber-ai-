@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#161f33"/>
+      <stop offset="100%" stop-color="#0a0d18"/>
+    </radialGradient>
+
+    <!-- Outer Ring Cyan Gradient -->
+    <linearGradient id="ringCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+
+    <!-- Core Blue Gradient -->
+    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+
+    <!-- Glowing Effects -->
+    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="glowCore" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Base App Tile (Rounded Square) -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="4"/>
+
+  <!-- Outer Neural Ring Accent -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="url(#ringCyanGrad)" stroke-width="12" opacity="0.4" stroke-dasharray="20 10 5 10"/>
+
+  <!-- Main Tech Ring -->
+  <circle cx="256" cy="256" r="150" fill="none" stroke="url(#ringCyanGrad)" stroke-width="16" filter="url(#glowCyan)"/>
+
+  <!-- Glowing Outer Core -->
+  <circle cx="256" cy="256" r="100" fill="none" stroke="#38bdf8" stroke-width="8" stroke-dasharray="80 30 40 20" opacity="0.85"/>
+
+  <!-- Inner Glowing AI Nucleus -->
+  <circle cx="256" cy="256" r="64" fill="url(#coreGrad)" filter="url(#glowCore)"/>
+  <circle cx="256" cy="256" r="36" fill="#f0f9ff" opacity="0.95"/>
+
+  <!-- Stylized F.R.I.D.A.Y. Crest / Chevron Lines -->
+  <path d="M 200,180 L 320,180 C 330,180 335,190 325,195 L 230,250 C 220,255 220,265 230,270 L 300,310 C 310,315 305,325 295,325 L 200,325 C 190,325 185,315 190,305 L 220,255 L 190,200 C 185,190 190,180 200,180 Z" fill="#ffffff" opacity="0.9"/>
+
+  <!-- Subtle Cyber Dots -->
+  <circle cx="256" cy="76" r="6" fill="#38bdf8"/>
+  <circle cx="436" cy="256" r="6" fill="#38bdf8"/>
+  <circle cx="256" cy="436" r="6" fill="#38bdf8"/>
+  <circle cx="76" cy="256" r="6" fill="#38bdf8"/>
+</svg>

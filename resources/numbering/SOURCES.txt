@@ -1,0 +1,3 @@
+Polska: UKE, numeracja.uke.gov.pl (Tablice Zagospodarowania Numeracji, eksport CSV).
+Niemcy: Bundesnetzagentur, Rufnummernblöcke für Mobile Dienste (RNB_csv.csv).
+Zbudowano: 2026-11-15 przez tools/build_numbering.py

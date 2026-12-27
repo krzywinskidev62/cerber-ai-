@@ -1,0 +1,2 @@
+Map data: Natural Earth (naturalearthdata.com) — public domain.
+Built with tools/build_map_data.py.

@@ -1,0 +1,4 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/friday_env/bin/python",
+  "python.terminal.activateEnvironment": true
+}

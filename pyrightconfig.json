@@ -1,0 +1,13 @@
+{
+  "venvPath": ".",
+  "venv": "friday_env",
+  "typeCheckingMode": "strict",
+  "exclude": [
+    "friday_env",
+    "venv",
+    ".venv",
+    ".backup_friday_*",
+    "**/__pycache__",
+    "**/node_modules"
+  ]
+}

@@ -1,0 +1,47 @@
+# F.R.I.D.A.Y. Core System Dependencies
+ollama>=0.4.0
+pyyaml>=6.0.0
+mss>=9.0.0
+Pillow>=10.0.0
+sounddevice>=0.4.6
+numpy>=1.24.0
+scipy>=1.10.0
+PyQt6>=6.5.0
+httpx>=0.27.0
+rich>=13.0.0
+pyttsx3>=2.90
+piper-tts>=1.3.0         # local neural voice (Polish: pl_PL-gosia-medium in ~/.local/share/friday-assistant/piper)
+
+# Live Web Search, Scraping & E-commerce Tracker
+aiohttp>=3.9.0
+ddgs>=9.0.0
+trafilatura>=1.12.0
+beautifulsoup4>=4.12.0
+
+# Vector Database & Document RAG (Knowledge Retrieval)
+chromadb>=0.4.0
+langchain>=0.1.0
+langchain-community>=0.0.10
+pypdf>=3.17.0
+
+# Optional Audio AI Engines (installed with fallback support)
+faster-whisper>=1.0.0
+openwakeword>=0.6.0
+
+# Extensions & Environment Management
+python-dotenv>=1.0.0
+
+
+phonenumbers>=8.13.0
+
+# System Awareness, File Watchdog & Stealth Browser Search
+psutil>=5.9.0
+watchdog>=4.0.0
+playwright>=1.40.0
+
+
+# local image generator (SDXL-Lightning on the GPU) — torch must be the CUDA build:
+#   pip install 'torch==2.15.0+cu132' --index-url https://download.pytorch.org/whl/cu132
+#   python tools/install_image_model.py   (one-time model download, ~7 GB)
+diffusers>=0.43
+accelerate>=1.16

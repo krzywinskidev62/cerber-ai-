@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=F.R.I.D.A.Y.
+Comment=Autonomiczny Asystent Systemowy AI
+Exec=friday %u
+Icon=friday-assistant
+Terminal=false
+Type=Application
+Categories=Utility;Development;System;ArtificialIntelligence;
+StartupWMClass=friday-assistant
+Keywords=ai;assistant;ollama;friday;voice;

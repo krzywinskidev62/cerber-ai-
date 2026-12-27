@@ -1,0 +1,8 @@
+{
+  "uuid": "friday-windows@krzywinskidev.pl",
+  "name": "F.R.I.D.A.Y. Windows",
+  "description": "Lets the F.R.I.D.A.Y. assistant list, activate, minimize and close windows over session D-Bus (Wayland).",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "url": "https://krzywinskidev.pl",
+  "version": 1
+}

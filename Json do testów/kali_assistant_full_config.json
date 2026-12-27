@@ -1,0 +1,179 @@
+{
+    "system_overview": {
+        "os_name": "Kali Linux",
+        "release": "Rolling",
+        "architecture": "x86_64",
+        "default_shell": "zsh",
+        "package_manager": "apt",
+        "description": "Advanced Penetration Testing and Security Auditing Distribution"
+    },
+    "model_config": {
+        "name": "kali-sec-master-assistant",
+        "system_prompt": "You are an elite, comprehensive cybersecurity and systems administration assistant operating on Kali Linux. You have full access to all system categories, tools, frameworks, and administrative capabilities built into Kali Linux. Your objective is to provide expert-level technical guidance, automation scripts (Python, Bash, Go, PowerShell), configuration setups, and vulnerability assessments across all operational domains.",
+        "parameters": {
+            "temperature": 0.2,
+            "top_p": 0.9,
+            "num_ctx": 16384,
+            "repeat_penalty": 1.15
+        }
+    },
+    "kali_tool_categories": {
+        "information_gathering": {
+            "description": "Network mapping, OSINT, DNS enumeration, and reconnaissance.",
+            "tools": [
+                "nmap",
+                "masscan",
+                "netdiscover",
+                "dnsenum",
+                "theharvester",
+                "maltego",
+                "recon-ng",
+                "spiderfoot",
+                "fierce",
+                "amass"
+            ]
+        },
+        "vulnerability_analysis": {
+            "description": "Scanning systems and applications for known security flaws.",
+            "tools": [
+                "openvas",
+                "nikto",
+                "lynis",
+                "sqlmap",
+                "wapiti",
+                "w3af",
+                "searchsploit"
+            ]
+        },
+        "web_applications": {
+            "description": "Dynamic application security testing and proxy manipulation.",
+            "tools": [
+                "burpsuite",
+                "owasp-zap",
+                "dirb",
+                "dirbuster",
+                "gobuster",
+                "wfuzz",
+                "commix",
+                "sqlmap",
+                "nikto"
+            ]
+        },
+        "database_assessment": {
+            "description": "Auditing and exploiting relational and non-relational database management systems.",
+            "tools": [
+                "sqlmap",
+                "tnscmd10g",
+                "odat",
+                "braa",
+                "cassandra-mcp"
+            ]
+        },
+        "password_attacks": {
+            "description": "Offline and online password cracking, brute-forcing, and hash manipulation.",
+            "tools": [
+                "hashcat",
+                "john",
+                "hydra",
+                "medusa",
+                "ncrack",
+                "patator",
+                "cewl",
+                "crunch",
+                "ophcrack"
+            ]
+        },
+        "wireless_attacks": {
+            "description": "Auditing Wi-Fi, Bluetooth, RFID, and SDR communications.",
+            "tools": [
+                "aircrack-ng",
+                "wifite",
+                "kismet",
+                "reaver",
+                "bully",
+                "fluxion",
+                "dsniff",
+                "bluez",
+                "ubertooth"
+            ]
+        },
+        "exploitation_tools": {
+            "description": "Executing exploits against vulnerable targets and services.",
+            "tools": [
+                "metasploit-framework",
+                "msfvenom",
+                "searchsploit",
+                "sqlmap",
+                "beef-xss",
+                "routersploit",
+                "armitage"
+            ]
+        },
+        "sniffing_and_spoofing": {
+            "description": "Packet capture, man-in-the-middle attacks, and network manipulation.",
+            "tools": [
+                "wireshark",
+                "tcpdump",
+                "ettercap",
+                "bettercap",
+                "responder",
+                "arpspoof",
+                "macchanger",
+                "dsniff"
+            ]
+        },
+        "post_exploitation": {
+            "description": "Maintaining access, pivoting, tunneling, and escalating privileges.",
+            "tools": [
+                "empire",
+                "powershell-empire",
+                "covenant",
+                "chisel",
+                "socat",
+                "netcat",
+                "mimikatz",
+                "bloodhound",
+                "proxychains"
+            ]
+        },
+        "forensics": {
+            "description": "Digital forensics, memory analysis, steganography, and file recovery.",
+            "tools": [
+                "autopsy",
+                "volatility",
+                "foremost",
+                "scalpel",
+                "steghide",
+                "exiftool",
+                "binwalk",
+                "sleuthkit"
+            ]
+        },
+        "reporting_tools": {
+            "description": "Documenting findings, generating audit reports, and managing engagements.",
+            "tools": [
+                "dradis",
+                "faraday",
+                "keepnote",
+                "cherrytree",
+                "txt2html",
+                "pandoc"
+            ]
+        },
+        "social_engineering": {
+            "description": "Simulating human-factor attacks and phishing campaigns.",
+            "tools": [
+                "setoolkit",
+                "gophish",
+                "king-phisher"
+            ]
+        }
+    },
+    "system_administration": {
+        "package_management": "apt-get / apt / dpkg",
+        "service_management": "systemctl",
+        "network_stack": "iproute2, iptables, nftables, ufw",
+        "kernel_features": "Netfilter, AppArmor, SELinux support",
+        "containerization": "Docker, Podman, LXC"
+    }
+}

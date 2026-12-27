@@ -1,0 +1,17 @@
+friday_env/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.backup_*/
+Android/
+*.onnx
+*.wav
+*.mp3
+.env
+.idea/
+dist/
+build/
+*.log
+secrets.json
+secret.key

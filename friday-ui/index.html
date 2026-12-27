@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F.R.I.D.A.Y Interface</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #070d14;
+            --panel-bg: rgba(14, 23, 38, 0.4);
+            --panel-border: rgba(30, 58, 138, 0.3);
+            --text-main: #e2e8f0;
+            --text-muted: #64748b;
+            --cyan: #06b6d4;
+            --cyan-glow: rgba(6, 182, 212, 0.3);
+            --green: #10b981;
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-image: radial-gradient(circle at center, #0a1526 0%, #05090f 100%);
+        }
+
+        /* Top Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            height: 70px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-family: var(--font-mono);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--cyan);
+            letter-spacing: 3px;
+        }
+
+        .status-pill {
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: var(--green);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 5px var(--green);
+        }
+
+        .header-center {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--text-main);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .weather-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .settings-btn {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        /* Main Content */
+        .container {
+            display: flex;
+            flex: 1;
+            padding: 10px 30px 20px 30px;
+            gap: 25px;
+            height: calc(100vh - 70px);
+        }
+
+        /* Left Sidebar */
+        .sidebar {
+            width: 320px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        
+        .sidebar::-webkit-scrollbar { width: 0px; }
+
+        .panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .panel-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--cyan);
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 10px;
+        }
+
+        /* Stats Panel */
+        .stat-bar-container { margin-bottom: 15px; }
+        .stat-bar-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+        .bar-bg {
+            height: 4px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .bar-fill { height: 100%; border-radius: 2px; }
+        .cpu-fill { background-color: #3b82f6; width: 8%; box-shadow: 0 0 8px #3b82f6;}
+        .ram-fill { background-color: var(--cyan); width: 44%; box-shadow: 0 0 8px var(--cyan); }
+        
+        .stat-numbers {
+            display: flex;
+            justify-content: space-between;
+            background-color: rgba(0,0,0,0.2);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        .stat-item {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .stat-value {
+            color: var(--cyan);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* Weather Panel */
+        .weather-hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .temp-large { font-size: 32px; font-weight: 500; }
+        .temp-loc { color: var(--cyan); font-size: 13px; margin-top: 5px; }
+        .temp-desc { color: var(--text-muted); font-size: 11px; margin-top: 2px; }
+        
+        /* Camera Panel */
+        .camera-view {
+            height: 140px;
+            background-color: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+        .camera-view i { font-size: 24px; margin-bottom: 10px; color: #1e3a8a; }
+
+        /* Uptime Panel */
+        .uptime-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+        .uptime-value {
+            font-family: var(--font-mono);
+            color: var(--text-main);
+            font-size: 14px;
+        }
+
+        /* Center Orb */
+        .center-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .orb-container {
+            width: 350px;
+            height: 350px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .ring-1 { width: 100%; height: 100%; border-width: 1px; }
+        .ring-2 { width: 85%; height: 85%; border-width: 2px; border-color: rgba(6, 182, 212, 0.2); }
+        .ring-3 { width: 70%; height: 70%; border-width: 1px; border-color: rgba(6, 182, 212, 0.3); }
+        .ring-4 { width: 55%; height: 55%; border: 3px solid rgba(6, 182, 212, 0.1); }
+        .ring-5 { width: 40%; height: 40%; background: radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 70%); }
+        
+        .waveform {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            z-index: 10;
+        }
+        
+        .bar {
+            width: 4px;
+            background-color: var(--cyan);
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--cyan);
+            animation: bounce 1.2s ease-in-out infinite alternate;
+        }
+        
+        .bar:nth-child(1) { height: 10px; animation-delay: 0.1s; }
+        .bar:nth-child(2) { height: 18px; animation-delay: 0.2s; }
+        .bar:nth-child(3) { height: 26px; animation-delay: 0.3s; }
+        .bar:nth-child(4) { height: 18px; animation-delay: 0.4s; }
+        .bar:nth-child(5) { height: 10px; animation-delay: 0.5s; }
+
+        @keyframes bounce {
+            0% { transform: scaleY(0.7); opacity: 0.7; }
+            100% { transform: scaleY(1.3); opacity: 1; }
+        }
+
+        .center-title {
+            font-family: var(--font-mono);
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-top: 40px;
+            color: #fff;
+        }
+
+        .center-status {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--green);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bottom-controls {
+            position: absolute;
+            bottom: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .tool-btn {
+            width: 45px;
+            height: 45px;
+            background-color: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tool-btn:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        /* Right Sidebar */
+        .chat-section {
+            width: 380px;
+            display: flex;
+            flex-direction: column;
+            background-color: transparent;
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--panel-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .chat-actions button {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .messages::-webkit-scrollbar { width: 4px; }
+        .messages::-webkit-scrollbar-thumb { background: var(--panel-border); border-radius: 2px; }
+
+        .bubble {
+            background-color: rgba(14, 23, 38, 0.8);
+            border: 1px solid var(--panel-border);
+            padding: 15px;
+            border-radius: 12px;
+            border-top-left-radius: 2px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .bubble-time {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .input-area {
+            padding: 15px;
+            border-top: 1px solid var(--panel-border);
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-area input {
+            flex: 1;
+            background-color: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 12px 15px;
+            color: #fff;
+            font-family: var(--font-sans);
+            outline: none;
+        }
+
+        .input-area input:focus {
+            border-color: var(--cyan);
+        }
+
+        .send-button {
+            width: 42px;
+            background-color: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            color: var(--cyan);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="brand">F.R.I.D.A.Y</div>
+            <div class="status-pill">
+                <div class="dot"></div>
+                Online
+            </div>
+        </div>
+        <div class="header-center">
+            <i class="far fa-clock" style="color: var(--text-muted)"></i>
+            <span id="time">2:52:27 PM</span>
+            <span style="color: var(--panel-border)">|</span>
+            <span id="date">July 23, 2025</span>
+        </div>
+        <div class="header-right">
+            <div class="weather-pill">
+                <i class="fas fa-temperature-half"></i>
+                25.2°C <span style="color: var(--cyan)">Warsaw</span>
+            </div>
+            <div class="settings-btn">
+                <i class="fas fa-cog"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <div class="panel">
+                <div class="panel-title">
+                    <span><i class="fas fa-server" style="margin-right: 8px; color:var(--text-main)"></i> System Stats</span>
+                    <i class="fas fa-sync-alt" style="color:var(--text-muted)"></i>
+                </div>
+                
+                <div class="stat-bar-container">
+                    <div class="stat-bar-header">
+                        <span>CPU Usage</span>
+                        <span>8%</span>
+                    </div>
+                    <div class="bar-bg"><div class="bar-fill cpu-fill"></div></div>
+                </div>
+                
+                <div class="stat-bar-container">
+                    <div class="stat-bar-header">
+                        <span>RAM Usage</span>
+                        <span>7 GB</span>
+                    </div>
+                    <div class="bar-bg"><div class="bar-fill ram-fill"></div></div>
+                </div>
+
+                <div class="stat-numbers">
+                    <div class="stat-item">
+                        <div>CPU</div>
+                        <div class="stat-value">8%</div>
+                    </div>
+                    <div class="stat-item">
+                        <div>Memory</div>
+                        <div class="stat-value">44%</div>
+                    </div>
+                    <div class="stat-item">
+                        <div>Disk</div>
+                        <div class="stat-value">439/475 GB</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">
+                    <span><i class="fas fa-cloud" style="margin-right: 8px; color:var(--text-main)"></i> Weather</span>
+                    <i class="fas fa-sync-alt" style="color:var(--text-muted)"></i>
+                </div>
+                
+                <div class="weather-hero">
+                    <div>
+                        <div class="temp-large">25.2°C</div>
+                        <div class="temp-loc">Warsaw, PL</div>
+                        <div class="temp-desc">overcast clouds</div>
+                    </div>
+                    <i class="fas fa-cloud" style="font-size: 36px; color: #fff;"></i>
+                </div>
+
+                <div class="stat-numbers" style="margin-top:0">
+                    <div class="stat-item">
+                        <div>Humidity</div>
+                        <div class="stat-value">94%</div>
+                    </div>
+                    <div class="stat-item">
+                        <div>Wind</div>
+                        <div class="stat-value">5.8 m/s</div>
+                    </div>
+                    <div class="stat-item">
+                        <div>Feels Like</div>
+                        <div class="stat-value">26.3°C</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">
+                    <span><i class="fas fa-camera" style="margin-right: 8px; color:var(--text-main)"></i> Camera</span>
+                    <div style="display:flex; gap: 10px; color:var(--text-muted)">
+                        <i class="fas fa-camera"></i>
+                        <i class="fas fa-power-off"></i>
+                    </div>
+                </div>
+                
+                <div class="camera-view">
+                    <i class="fas fa-video"></i>
+                    Camera Off
+                </div>
+                <div style="font-size: 10px; color: var(--text-muted); text-align: center; margin-top: 15px;">
+                    Camera is inactive. Click the power button to start.
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title" style="margin-bottom: 10px;">
+                    <span><i class="fas fa-info-circle" style="margin-right: 8px; color:var(--text-main)"></i> System Uptime</span>
+                    <span class="uptime-value">00:07:19 <i class="fas fa-compress-alt" style="margin-left:5px; font-size:12px; color:var(--text-muted)"></i></span>
+                </div>
+                
+                <div class="uptime-header">
+                    <span>System Running For:</span>
+                    <span class="uptime-value">00:07:19</span>
+                </div>
+
+                <div class="stat-numbers" style="margin-top: 5px;">
+                    <div class="stat-item">
+                        <div>Session</div>
+                        <div class="stat-value" style="color:var(--text-main)">1</div>
+                    </div>
+                    <div class="stat-item">
+                        <div>Commands</div>
+                        <div class="stat-value" style="color:var(--text-main)">0</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px;">
+                    <div class="stat-bar-header">
+                        <span style="color:var(--text-muted); font-size: 10px;">System Load</span>
+                    </div>
+                    <div class="bar-bg"><div class="bar-fill" style="background-color:var(--cyan); width:26%;"></div></div>
+                    <div style="display:flex; justify-content:space-between; font-size:9px; margin-top:5px; color:var(--text-muted)">
+                        <span style="color:#f59e0b">Moderate</span>
+                        <span>26%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center Area -->
+        <div class="center-area">
+            <div class="orb-container">
+                <div class="ring ring-1"></div>
+                <div class="ring ring-2"></div>
+                <div class="ring ring-3"></div>
+                <div class="ring ring-4"></div>
+                <div class="ring ring-5"></div>
+                <div class="waveform">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+
+            <div class="center-title">F.R.I.D.A.Y</div>
+            
+            <div class="center-status">
+                <div class="dot"></div>
+                Listening for wake word...
+            </div>
+
+            <div class="bottom-controls">
+                <div class="tool-btn"><i class="fas fa-camera"></i></div>
+                <div class="tool-btn"><i class="fas fa-microphone"></i></div>
+                <div class="tool-btn"><i class="fas fa-keyboard"></i></div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="chat-section panel">
+            <div class="chat-header">
+                <span>Conversation</span>
+                <div class="chat-actions">
+                    <button><i class="fas fa-trash-alt"></i> Clear</button>
+                    <button><i class="fas fa-download"></i> Extract Conversation</button>
+                </div>
+            </div>
+
+            <div class="messages">
+                <div class="bubble">
+                    Hello, I am F.R.I.D.A.Y. F.R.I.D.A.Y backend is offline. Some features may be limited. How can I assist you today sir?
+                    <div class="bubble-time">2:45 PM</div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" placeholder="Type a message...">
+                <div class="send-button"><i class="fas fa-paper-plane"></i></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            
+            hours = hours % 12;
+            hours = hours ? hours : 12; 
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            
+            document.getElementById('time').textContent = hours + ':' + minutes + ':' + seconds + ' ' + ampm;
+            
+            const options = { month: 'short', day: 'numeric', year: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>

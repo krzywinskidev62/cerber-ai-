@@ -1,0 +1,75 @@
+# Domyślna konfiguracja. Własne ustawienia: ~/.config/friday/config.yaml (ma pierwszeństwo).
+agents:
+  architect_model: ''
+  coder_model: ''
+  max_fix_rounds: 3
+  model: qwen2.5:latest
+  num_ctx: 8192
+  temperature: 0.2
+  timeout: 300
+  validator_model: ''
+audio:
+  piper_voice: pl_PL-gosia-medium
+  speech_summary: true
+  stt_engine: whisper
+  stt_language: pl
+  tts_enabled: true
+  tts_pitch: +0Hz
+  tts_rate: +0%
+  tts_volume: +0%
+  vad_silence_s: 0.8
+  wake_word: friday
+  wake_word_threshold: 0.5
+  whisper_device: cpu
+  whisper_model: small
+executor:
+  dangerous_patterns:
+  - rm -rf
+  - rm -r
+  - 'rm '
+  - mkfs
+  - dd if=
+  - systemctl stop
+  - systemctl disable
+  - zypper remove
+  - zypper rm
+  - shutdown
+  - reboot
+  - '> /dev'
+  - chmod 777
+  - chown -R
+  require_confirmation: true
+llm:
+  host: http://localhost:11434
+  max_history_turns: 6
+  model: gemma4:latest
+  num_ctx: 8192
+  num_gpu: 99
+  temperature: 0.7
+  vision_model: gemma4:12b
+security:
+  autoload: true
+  confirm_offensive: true
+  profile_path: ''
+skills:
+  auto_install: false
+  max_heal_attempts: 3
+ui:
+  always_on_top: true
+  briefing_speak: true
+  font_family: Inter
+  font_size: 11
+  height: 860
+  hud_mode: true
+  minimize_to_tray: true
+  pos_x: -1
+  pos_y: -1
+  startup_briefing: true
+  theme: stark_dark
+  user_name: ''
+  width: 1280
+vision:
+  screenshot_dir: ~/.cache/friday-assistant/zrzuty
+  secure_delete: true
+workspace:
+  code_dir: ''
